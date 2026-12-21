@@ -26,5 +26,5 @@ jobs:
         run: |
           python -c "import json; m=json.load(open('models/model_metadata.json')); assert len(m['feature_columns']) == 19; print('Model metadata OK')"
       - name: Verify trained model artifact
-        if: hashFiles('models/xgboost_house_price_model.json') != ''
+        if: hashFiles('models/xgboost_house_price_model.json.gz') != ''
         run: python scripts/verify_model.py

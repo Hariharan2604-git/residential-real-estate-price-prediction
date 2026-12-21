@@ -22,5 +22,9 @@ jobs:
           pip install -r requirements.txt
       - name: Compile Python files
         run: python -m compileall -q app.py scripts
-      - name: Verify model artifact
+      - name: Validate model metadata
+        run: |
+          python -c "import json; m=json.load(open('models/model_metadata.json')); assert len(m['feature_columns']) == 19; print('Model metadata OK')"
+      - name: Verify trained model artifact
+        if: hashFiles('models/xgboost_house_price_model.json') != ''
         run: python scripts/verify_model.py

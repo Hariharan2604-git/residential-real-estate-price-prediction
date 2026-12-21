@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import gzip
 import json
 from pathlib import Path
 
@@ -7,7 +8,7 @@ import pandas as pd
 from xgboost import XGBRegressor
 
 ROOT = Path(__file__).resolve().parents[1]
-MODEL_PATH = ROOT / "models" / "xgboost_house_price_model.json"
+MODEL_PATH = ROOT / "models" / "xgboost_house_price_model.json.gz"
 METADATA_PATH = ROOT / "models" / "model_metadata.json"
 
 
@@ -20,7 +21,7 @@ def main() -> None:
     metadata = json.loads(METADATA_PATH.read_text(encoding="utf-8"))
     features = metadata["feature_columns"]
     model = XGBRegressor()
-    model.load_model(str(MODEL_PATH))
+    model.load_model(bytearray(gzip.decompress(MODEL_PATH.read_bytes())))
     if len(features) != 19:
         raise ValueError(f"Expected 19 features, found {len(features)}")
 

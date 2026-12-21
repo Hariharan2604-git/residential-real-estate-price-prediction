@@ -17,6 +17,12 @@ The application uses property characteristics such as living area, lot area, gra
 **Selected model:** XGBoost Regressor  
 **Interface:** Streamlit
 
+## Dashboard preview
+
+The Streamlit application provides overview KPIs, model comparisons, property-price predictions, model-performance metrics, feature insights, and optional dataset exploration.
+
+![Residential Real Estate Price Intelligence dashboard](assets/dashboard-overview.png)
+
 ## Model performance
 
 All four models were evaluated using the same 80/20 train-test split (random state 42).

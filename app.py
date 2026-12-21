@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import gzip
 import json
 from pathlib import Path
 from typing import Any
@@ -10,7 +11,7 @@ import streamlit as st
 from xgboost import XGBRegressor
 
 ROOT = Path(__file__).resolve().parent
-MODEL_PATH = ROOT / "models" / "xgboost_house_price_model.json"
+MODEL_PATH = ROOT / "models" / "xgboost_house_price_model.json.gz"
 METADATA_PATH = ROOT / "models" / "model_metadata.json"
 
 st.set_page_config(
@@ -53,7 +54,7 @@ def metric_card(label: str, value: str) -> None:
 @st.cache_resource(show_spinner="Loading trained XGBoost model...")
 def load_model(model_path: str) -> XGBRegressor:
     estimator = XGBRegressor()
-    estimator.load_model(model_path)
+    estimator.load_model(bytearray(gzip.decompress(Path(model_path).read_bytes())))
     return estimator
 
 def prepare_housing_data(raw: pd.DataFrame) -> pd.DataFrame:

@@ -1,0 +1,35 @@
+{
+  "model_name": "XGBoost Regressor",
+  "model_version": "1.0.0",
+  "target": "price",
+  "feature_columns": [
+    "bedrooms", "bathrooms", "sqft_living", "sqft_lot", "floors",
+    "waterfront", "view", "condition", "grade", "sqft_above",
+    "sqft_basement", "yr_built", "yr_renovated", "lat", "long",
+    "sqft_living15", "sqft_lot15", "sale_year", "sale_month"
+  ],
+  "metrics": {
+    "MAE": 66883.60215525966,
+    "RMSE": 138981.7876642056,
+    "R2_Score": 0.8722294127582322,
+    "CV_R2_Mean": 0.8976057484580228,
+    "CV_R2_Std": 0.008301977927976156
+  },
+  "training": {
+    "dataset": "King County House Sales",
+    "dataset_records": 21613,
+    "train_test_split": {"test_size": 0.2, "random_state": 42},
+    "cross_validation": {
+      "strategy": "KFold", "n_splits": 5, "shuffle": true, "random_state": 42
+    },
+    "excluded_columns": ["id", "date", "zipcode"],
+    "date_features": ["sale_year", "sale_month"]
+  },
+  "hyperparameters": {
+    "n_estimators": 500, "max_depth": 6, "learning_rate": 0.05,
+    "subsample": 0.8, "colsample_bytree": 0.8,
+    "objective": "reg:squarederror", "eval_metric": "rmse",
+    "random_state": 42, "n_jobs": -1, "tree_method": "hist"
+  },
+  "notes": "Metrics are copied from the supplied notebook-trained model bundle. The application uses the native XGBoost JSON model rather than a Python pickle/joblib object."
+}

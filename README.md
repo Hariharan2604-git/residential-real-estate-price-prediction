@@ -21,7 +21,7 @@ The application uses property characteristics such as living area, lot area, gra
 
 The Streamlit application provides overview KPIs, model comparisons, property-price predictions, model-performance metrics, feature insights, and optional dataset exploration.
 
-![Residential Real Estate Price Intelligence dashboard](assets/dashboard-overview.png)
+![Residential Real Estate Price Intelligence dashboard](assets/dashboard-overview.jpg)
 
 ## Model performance
 
